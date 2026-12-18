@@ -1,0 +1,149 @@
+// Point Netlist Generated on: Nov 15 19:30:20 2026
+// Generated for: spectre
+// Design Netlist Generated on: Nov 15 08:50:21 2026
+simulator lang=spectre
+include "ade_e.scs"
+global 0
+parameters temperature=27 m9=24 m1=16 Wb6=1.6u Wb8=3.5u Wr=1.45u m11=(120 \
+    - (1.5 * m9))
+// Device models: TSMC 180 nm CMOS PDK, typical corner -- not included (NDA).
+// Model names: nch = nmos2v, pch = pmos2v, mench = nmosmvt2v (low-Vt NMOS).
+
+subckt fdamp in1 in2 out1 out2 vdd vss
+    MB7 (vbp2 vbn1 vss vss) nch l=500n w=10u m=1 nf=1 sd=540.0n ad=4.8e-12 \
+        as=4.8e-12 pd=20.96u ps=20.96u nrd=0.027 nrs=0.027 sa=480.0n \
+        sb=480.0n sca=0 scb=0 scc=0
+    MB6 (vbn2 vbn2 vss vss) nch l=1u w=Wb6*1 m=1 nf=1 sd=540.0n \
+        ad=((1-int(1/2)*2)*(4.8e-07+((1-1)*5.4e-07)/2+0)+(1+1-int((1+1)/2)*2)*((1/2)*5.4e-07))*Wb6 \
+        as=((1-int(1/2)*2)*(4.8e-07+((1-1)*5.4e-07)/2+0)+(1+1-int((1+1)/2)*2)*(4.8e-07+4.8e-07+(1/2-1)*5.4e-07+0+0))*Wb6 \
+        pd=(1-int(1/2)*2)*((4.8e-07+((1-1)*5.4e-07)/2+0)*2+(1+1)*Wb6)+(1+1-int((1+1)/2)*2)*(((1/2)*5.4e-07)*2+1*Wb6) \
+        ps=(1-int(1/2)*2)*((4.8e-07+((1-1)*5.4e-07)/2+0)*2+(1+1)*Wb6)+(1+1-int((1+1)/2)*2)*((4.8e-07+4.8e-07+(1/2-1)*5.4e-07+0+0)*2+(1+2)*Wb6) \
+        nrd=(1-int(1/2)*2)*(2.7e-07*2.7e-07/(2.7e-07+2.7e-07*(1-1))/Wb6)+(1+1-int((1+1)/2)*2)*(2.7e-07/1/Wb6) \
+        nrs=(1-int(1/2)*2)*(2.7e-07*2.7e-07/(2.7e-07+2.7e-07*(1-1))/Wb6)+(1+1-int((1+1)/2)*2)*(2.7e-07*2.7e-07*2.7e-07/(2.7e-07*2.7e-07*(1-2)+2.7e-07*(2.7e-07+2.7e-07))/Wb6) \
+        sa=480.0n sb=480.0n sca=0 scb=0 scc=0
+    M12 (vtail vtail ncmr vss) nch l=360.0n w=10u m=3 nf=1 sd=540.0n \
+        ad=4.8e-12 as=4.8e-12 pd=20.96u ps=20.96u nrd=0.027 nrs=0.027 \
+        sa=480.0n sb=480.0n sca=0 scb=0 scc=0
+    MB2 (vbp1 vbn1 vss vss) nch l=500n w=10u m=4 nf=1 sd=540.0n ad=4.8e-12 \
+        as=4.8e-12 pd=20.96u ps=20.96u nrd=0.027 nrs=0.027 sa=480.0n \
+        sb=480.0n sca=0 scb=0 scc=0
+    MB1 (nr1 vbn1 vss vss) nch l=500n w=10u m=2 nf=1 sd=540.0n ad=4.8e-12 \
+        as=4.8e-12 pd=20.96u ps=20.96u nrd=0.027 nrs=0.027 sa=480.0n \
+        sb=480.0n sca=0 scb=0 scc=0
+    M10 (y2 vbn1 vss vss) nch l=500n w=10u m=m9 nf=1 sd=540.0n ad=4.8e-12 \
+        as=4.8e-12 pd=20.96u ps=20.96u nrd=0.027 nrs=0.027 sa=480.0n \
+        sb=480.0n sca=0 scb=0 scc=0
+    M9 (y1 vbn1 vss vss) nch l=500n w=10u m=m9 nf=1 sd=540.0n ad=4.8e-12 \
+        as=4.8e-12 pd=20.96u ps=20.96u nrd=0.027 nrs=0.027 sa=480.0n \
+        sb=480.0n sca=0 scb=0 scc=0
+    M8 (out2 vbn2 y2 vss) nch l=360.0n w=10u m=24 nf=1 sd=540.0n \
+        ad=4.8e-12 as=4.8e-12 pd=20.96u ps=20.96u nrd=0.027 nrs=0.027 \
+        sa=480.0n sb=480.0n sca=0 scb=0 scc=0
+    M7 (out1 vbn2 y1 vss) nch l=360.0n w=10u m=24 nf=1 sd=540.0n \
+        ad=4.8e-12 as=4.8e-12 pd=20.96u ps=20.96u nrd=0.027 nrs=0.027 \
+        sa=480.0n sb=480.0n sca=0 scb=0 scc=0
+    M11 (tail vtail ncm vss) nch l=360.0n w=10u m=m11 nf=1 sd=540.0n \
+        ad=4.8e-12 as=4.8e-12 pd=20.96u ps=20.96u nrd=0.027 nrs=0.027 \
+        sa=480.0n sb=480.0n sca=0 scb=0 scc=0
+    M2 (x2 in2 tail vss) nch l=180.0n w=10u m=m1 nf=1 sd=540.0n ad=4.8e-12 \
+        as=4.8e-12 pd=20.96u ps=20.96u nrd=0.027 nrs=0.027 sa=480.0n \
+        sb=480.0n sca=0 scb=0 scc=0
+    M1 (x1 in1 tail vss) nch l=180.0n w=10u m=m1 nf=1 sd=540.0n ad=4.8e-12 \
+        as=4.8e-12 pd=20.96u ps=20.96u nrd=0.027 nrs=0.027 sa=480.0n \
+        sb=480.0n sca=0 scb=0 scc=0
+    Mbr (ncmr vcm vss vss) mench l=360.0n w=Wr*1 m=1 nf=1 sd=540.0n \
+        ad=((1-int(1/2)*2)*(4.8e-07+((1-1)*5.4e-07)/2+0)+(1+1-int((1+1)/2)*2)*((1/2)*5.4e-07))*Wr \
+        as=((1-int(1/2)*2)*(4.8e-07+((1-1)*5.4e-07)/2+0)+(1+1-int((1+1)/2)*2)*(4.8e-07+4.8e-07+(1/2-1)*5.4e-07+0+0))*Wr \
+        pd=(1-int(1/2)*2)*((4.8e-07+((1-1)*5.4e-07)/2+0)*2+(1+1)*Wr)+(1+1-int((1+1)/2)*2)*(((1/2)*5.4e-07)*2+1*Wr) \
+        ps=(1-int(1/2)*2)*((4.8e-07+((1-1)*5.4e-07)/2+0)*2+(1+1)*Wr)+(1+1-int((1+1)/2)*2)*((4.8e-07+4.8e-07+(1/2-1)*5.4e-07+0+0)*2+(1+2)*Wr) \
+        nrd=(1-int(1/2)*2)*(2.7e-07*2.7e-07/(2.7e-07+2.7e-07*(1-1))/Wr)+(1+1-int((1+1)/2)*2)*(2.7e-07/1/Wr) \
+        nrs=(1-int(1/2)*2)*(2.7e-07*2.7e-07/(2.7e-07+2.7e-07*(1-1))/Wr)+(1+1-int((1+1)/2)*2)*(2.7e-07*2.7e-07*2.7e-07/(2.7e-07*2.7e-07*(1-2)+2.7e-07*(2.7e-07+2.7e-07))/Wr) \
+        sa=480.0n sb=480.0n sca=0 scb=0 scc=0
+    Mar (ncmr vcm vss vss) mench l=360.0n w=Wr*1 m=1 nf=1 sd=540.0n \
+        ad=((1-int(1/2)*2)*(4.8e-07+((1-1)*5.4e-07)/2+0)+(1+1-int((1+1)/2)*2)*((1/2)*5.4e-07))*Wr \
+        as=((1-int(1/2)*2)*(4.8e-07+((1-1)*5.4e-07)/2+0)+(1+1-int((1+1)/2)*2)*(4.8e-07+4.8e-07+(1/2-1)*5.4e-07+0+0))*Wr \
+        pd=(1-int(1/2)*2)*((4.8e-07+((1-1)*5.4e-07)/2+0)*2+(1+1)*Wr)+(1+1-int((1+1)/2)*2)*(((1/2)*5.4e-07)*2+1*Wr) \
+        ps=(1-int(1/2)*2)*((4.8e-07+((1-1)*5.4e-07)/2+0)*2+(1+1)*Wr)+(1+1-int((1+1)/2)*2)*((4.8e-07+4.8e-07+(1/2-1)*5.4e-07+0+0)*2+(1+2)*Wr) \
+        nrd=(1-int(1/2)*2)*(2.7e-07*2.7e-07/(2.7e-07+2.7e-07*(1-1))/Wr)+(1+1-int((1+1)/2)*2)*(2.7e-07/1/Wr) \
+        nrs=(1-int(1/2)*2)*(2.7e-07*2.7e-07/(2.7e-07+2.7e-07*(1-1))/Wr)+(1+1-int((1+1)/2)*2)*(2.7e-07*2.7e-07*2.7e-07/(2.7e-07*2.7e-07*(1-2)+2.7e-07*(2.7e-07+2.7e-07))/Wr) \
+        sa=480.0n sb=480.0n sca=0 scb=0 scc=0
+    Mb (ncm out2 vss vss) mench l=360.0n w=10u m=3 nf=1 sd=540.0n \
+        ad=4.8e-12 as=4.8e-12 pd=20.96u ps=20.96u nrd=0.027 nrs=0.027 \
+        sa=480.0n sb=480.0n sca=0 scb=0 scc=0
+    Ma (ncm out1 vss vss) mench l=360.0n w=10u m=3 nf=1 sd=540.0n \
+        ad=4.8e-12 as=4.8e-12 pd=20.96u ps=20.96u nrd=0.027 nrs=0.027 \
+        sa=480.0n sb=480.0n sca=0 scb=0 scc=0
+    MB8 (vbp2 vbp2 vdd vdd) pch l=1u w=Wb8*1 m=1 nf=1 sd=540.0n \
+        ad=((1-int(1/2)*2)*(4.8e-07+((1-1)*5.4e-07)/2+0)+(1+1-int((1+1)/2)*2)*((1/2)*5.4e-07))*Wb8 \
+        as=((1-int(1/2)*2)*(4.8e-07+((1-1)*5.4e-07)/2+0)+(1+1-int((1+1)/2)*2)*(4.8e-07+4.8e-07+(1/2-1)*5.4e-07+0+0))*Wb8 \
+        pd=(1-int(1/2)*2)*((4.8e-07+((1-1)*5.4e-07)/2+0)*2+(1+1)*Wb8)+(1+1-int((1+1)/2)*2)*(((1/2)*5.4e-07)*2+1*Wb8) \
+        ps=(1-int(1/2)*2)*((4.8e-07+((1-1)*5.4e-07)/2+0)*2+(1+1)*Wb8)+(1+1-int((1+1)/2)*2)*((4.8e-07+4.8e-07+(1/2-1)*5.4e-07+0+0)*2+(1+2)*Wb8) \
+        nrd=(1-int(1/2)*2)*(2.7e-07*2.7e-07/(2.7e-07+2.7e-07*(1-1))/Wb8)+(1+1-int((1+1)/2)*2)*(2.7e-07/1/Wb8) \
+        nrs=(1-int(1/2)*2)*(2.7e-07*2.7e-07/(2.7e-07+2.7e-07*(1-1))/Wb8)+(1+1-int((1+1)/2)*2)*(2.7e-07*2.7e-07*2.7e-07/(2.7e-07*2.7e-07*(1-2)+2.7e-07*(2.7e-07+2.7e-07))/Wb8) \
+        sa=480.0n sb=480.0n sca=0 scb=0 scc=0
+    MB5 (vbn2 vbp1 vdd vdd) pch l=360.0n w=10u m=1 nf=1 sd=540.0n \
+        ad=4.8e-12 as=4.8e-12 pd=20.96u ps=20.96u nrd=0.027 nrs=0.027 \
+        sa=480.0n sb=480.0n sca=0 scb=0 scc=0
+    MB4 (vtail vbp1 vdd vdd) pch l=360.0n w=10u m=3 nf=1 sd=540.0n \
+        ad=4.8e-12 as=4.8e-12 pd=20.96u ps=20.96u nrd=0.027 nrs=0.027 \
+        sa=480.0n sb=480.0n sca=0 scb=0 scc=0
+    MB3 (nr2 vbp1 vdd vdd) pch l=360.0n w=10u m=3 nf=1 sd=540.0n \
+        ad=4.8e-12 as=4.8e-12 pd=20.96u ps=20.96u nrd=0.027 nrs=0.027 \
+        sa=480.0n sb=480.0n sca=0 scb=0 scc=0
+    M6 (out2 vbp2 x2 vdd) pch l=360.0n w=10u m=50 nf=1 sd=540.0n \
+        ad=4.8e-12 as=4.8e-12 pd=20.96u ps=20.96u nrd=0.027 nrs=0.027 \
+        sa=480.0n sb=480.0n sca=0 scb=0 scc=0
+    M5 (out1 vbp2 x1 vdd) pch l=360.0n w=10u m=50 nf=1 sd=540.0n \
+        ad=4.8e-12 as=4.8e-12 pd=20.96u ps=20.96u nrd=0.027 nrs=0.027 \
+        sa=480.0n sb=480.0n sca=0 scb=0 scc=0
+    M4 (x2 vbp1 vdd vdd) pch l=360.0n w=10u m=54 nf=1 sd=540.0n ad=4.8e-12 \
+        as=4.8e-12 pd=20.96u ps=20.96u nrd=0.027 nrs=0.027 sa=480.0n \
+        sb=480.0n sca=0 scb=0 scc=0
+    M3 (x1 vbp1 vdd vdd) pch l=360.0n w=10u m=54 nf=1 sd=540.0n ad=4.8e-12 \
+        as=4.8e-12 pd=20.96u ps=20.96u nrd=0.027 nrs=0.027 sa=480.0n \
+        sb=480.0n sca=0 scb=0 scc=0
+    I0 (vdd vbn1) isource dc=50u type=dc
+    RCM2 (vcm vss) resistor r=40K
+    RCM1 (vdd vcm) resistor r=40K
+    RB2 (nr2 vbp1) resistor r=3.4K
+    RB1 (vbn1 nr1) resistor r=6K
+ends fdamp
+// End of subcircuit definition.
+
+AMP (in1 in2 out1 out2 net5 0) fdamp
+VDD (net5 0) vsource dc=1.8 type=dc
+Vin2 (net11 0) vsource type=pulse val0=900.0m val1=700.0m period=2u \
+        delay=5n rise=10p fall=10p width=1u
+Vin1 (net9 0) vsource type=pulse val0=900.0m val1=1.1 period=2u delay=5n \
+        rise=10p fall=10p width=1u
+CL2 (out2 0) capacitor c=3p
+CL1 (out1 0) capacitor c=3p
+Cp4 (out2 0) capacitor c=30.00f
+Cp3 (out1 0) capacitor c=30.00f
+C4 (in2 out2) capacitor c=300.0f
+C3 (in1 out1) capacitor c=300.0f
+Cp2 (net11 0) capacitor c=120.00f
+Cp1 (net9 0) capacitor c=120.00f
+C2 (net11 in2) capacitor c=1.2p
+C1 (net9 in1) capacitor c=1.2p
+R2 (in2 out2) resistor r=1G
+R1 (in1 out1) resistor r=1G
+ic in2=0.91 in1=0.91 out1=1.31 out2=0.51 
+simulatorOptions options psfversion="1.4.0" reltol=1e-3 vabstol=1e-6 \
+    iabstol=1e-12 temp=27 tnom=27 scalem=1.0 scale=1.0 gmin=1e-12 rforce=1 \
+    maxnotes=5 maxwarns=5 digits=5 cols=80 pivrel=1e-3 \
+    sensfile="../psf/sens.output" checklimitdest=psf 
+tran tran stop=60n errpreset=conservative maxstep=5p write="spectre.ic" \
+    writefinal="spectre.fc" annotate=status maxiters=5 
+finalTimeOP info what=oppoint where=rawfile
+dcOp dc write="spectre.dc" maxiters=150 maxsteps=10000 annotate=status
+dcOpInfo info what=oppoint where=rawfile
+modelParameter info what=models where=rawfile
+element info what=inst where=rawfile
+outputParameter info what=output where=rawfile
+designParamVals info what=parameters where=rawfile
+primitives info what=primitives where=rawfile
+subckts info what=subckts where=rawfile
+save out1 out2 in1 AMP.tail AMP.ncm AMP.x1 AMP.y1 AMP.vbn1 AMP.vbn2 \
+    AMP.vbp1 AMP.vbp2 AMP.vcm 
+saveOptions options save=allpub

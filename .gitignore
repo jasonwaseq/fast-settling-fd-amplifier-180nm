@@ -1,0 +1,10 @@
+# raw ADE netlists contain foundry model paths (NDA) -- commit only the stripped version
+*_raw.scs
+# Cadence databases / simulation output
+*.oa
+*.cdslck*
+simulation/
+maestro/
+psf/
+__pycache__/
+.DS_Store
